@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Authentication | Smart Hiring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main Navigation">
+            <div class="nav-container">
+                <span class="logo" tabindex="0">Smart Hiring</span>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <section class="section" style="max-width:420px;">
+        <div class="section-inner">
+            <h2>User Authentication</h2>
+            <form class="auth-form" autocomplete="off">
+                <label for="auth-email">Email</label>
+                <input type="email" id="auth-email" name="email" required>
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password" name="password" required>
+                <button type="submit" class="cta-btn">Authenticate</button>
+            </form>
+            <p style="margin-top:18px;">Not registered? <a href="register.html">Create an account</a></p>
+        </div>
+    </section>
+    <footer role="contentinfo">
+        <div class="footer-container">
+            <span>&copy; 2025 <strong>Smart Hiring</strong>. All rights reserved.</span>
+        </div>
+    </footer>
+</body>
+</html>

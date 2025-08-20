@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screening Result | Smart Hiring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="result-bg">
+        <header class="main-header" role="banner">
+            <nav class="navbar" role="navigation" aria-label="Main Navigation">
+                <div class="nav-container">
+                    <span class="logo" tabindex="0">Smart Hiring</span>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="#" onclick="window.location.href='login.html'">Logout</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <main>
+            <div class="result-glass-card">
+                <div class="result-icon-outer">
+                    <span class="result-main-icon">🎉</span>
+                </div>
+                <h2 class="result-title">Screening Result</h2>
+                <div id="resultCard" class="result-details"></div>
+            </div>
+        </main>
+        <footer role="contentinfo">
+            <div class="footer-container">
+                <span>&copy; 2025 <strong>Smart Hiring</strong>. All rights reserved.</span>
+            </div>
+        </footer>
+    </div>
+    <script>
+    // Read result from localStorage and display with new card layout and animation
+    const result = JSON.parse(localStorage.getItem('screeningResult'));
+    const resultCard = document.getElementById('resultCard');
+    if (result) {
+        setTimeout(() => {
+            const jobRole = localStorage.getItem('userJobRole') || 'N/A';
+            const company = localStorage.getItem('userCompany') || 'N/A';
+            // Show notification if shortlisted
+            if (result.verdict === 'Shortlisted') {
+                if (window.Notification && Notification.permission === 'granted') {
+                    new Notification('Congratulations! You are shortlisted!', {
+                        body: 'The company may contact you for the next steps.',
+                        icon: 'https://cdn-icons-png.flaticon.com/512/190/190411.png'
+                    });
+                } else if (window.Notification && Notification.permission !== 'denied') {
+                    Notification.requestPermission().then(function(permission) {
+                        if (permission === 'granted') {
+                            new Notification('Congratulations! You are shortlisted!', {
+                                body: 'The company may contact you for the next steps.',
+                                icon: 'https://cdn-icons-png.flaticon.com/512/190/190411.png'
+                            });
+                        }
+                    });
+                }
+            }
+            let statusExplain = '';
+            if (result.verdict === 'Shortlisted') {
+                statusExplain = '';
+            } else {
+                statusExplain = '<span style="color:#d40000;">You are not shortlisted. Please improve your resume and skills.</span>';
+            }
+            // Animated score bar
+            const maxScore = 100;
+            const scorePercent = Math.min(100, Math.round((result.score / maxScore) * 100));
+            resultCard.innerHTML = `
+                <div class="result-row"><span class="result-label">Job/Company:</span> <span class="result-value">${jobRole} at ${company}</span></div>
+                <div class="result-row"><span class="result-label">Result:</span> <span class="result-value" style="color:${result.verdict==='Shortlisted'?'#0078d4':'#d40000'};font-weight:600;">${result.verdict}</span></div>
+                ${statusExplain ? `<div class="result-row">${statusExplain}</div>` : ''}
+                <div class="result-row" style="flex-direction:column;align-items:flex-start;gap:6px;">
+                    <span class="result-label">Score:</span>
+                    <div class="score-bar-bg">
+                        <div class="score-bar-fill" id="scoreBarFill"></div>
+                        <span class="score-bar-text" id="scoreBarText">0</span>
+                    </div>
+                </div>
+                <div class="result-row"><span class="result-label">Skills Found:</span> <span class="result-value">${result.foundSkills.join(", ") || "None"}</span></div>
+                <div class="result-row"><span class="result-label">Experience:</span> <span class="result-value">${result.experience} year(s)</span></div>
+                <div class="result-row" style="margin-top:12px;font-size:0.97em;color:#555;">This result is based on AI analysis. Final selection will be done by the company after interview.</div>
+            `;
+            // Animate score bar
+            setTimeout(() => {
+                const fill = document.getElementById('scoreBarFill');
+                const text = document.getElementById('scoreBarText');
+                if (fill && text) {
+                    fill.style.width = scorePercent + '%';
+                    let current = 0;
+                    const interval = setInterval(() => {
+                        if (current < result.score) {
+                            current++;
+                            text.textContent = current;
+                        } else {
+                            text.textContent = result.score;
+                            clearInterval(interval);
+                        }
+                    }, 1000 / Math.max(20, result.score));
+                }
+            }, 200);
+        }, 200);
+    } else {
+        resultCard.innerHTML = '<div style="color:#d40000;">No result found. Please screen your resume first.</div>';
+    }
+    // Card row styles
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .result-row { margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        .result-label { font-weight: 600; color: #0078d4; min-width: 110px; display: inline-block; letter-spacing:0.2px; }
+        .result-value { color: #1a2330; font-weight: 500; }
+        .score-bar-bg {
+            width: 100%;
+            height: 22px;
+            background: linear-gradient(90deg,#eaf6ff 0%,#c9e7ff 100%);
+            border-radius: 12px;
+            box-shadow: 0 1px 6px rgba(0,120,212,0.07);
+            position: relative;
+            overflow: hidden;
+            margin-top: 2px;
+        }
+        .score-bar-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg,#00c6fb 0%,#0078d4 100%);
+            border-radius: 12px;
+            transition: width 1.2s cubic-bezier(.23,1.01,.32,1);
+            position: absolute;
+            left: 0; top: 0;
+        }
+        .score-bar-text {
+            position: absolute;
+            right: 16px;
+            top: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            color: #0078d4;
+            font-size: 1.08em;
+            z-index: 2;
+        }
+    `;
+    document.head.appendChild(style);
+    </script>
+</body>
+</html>

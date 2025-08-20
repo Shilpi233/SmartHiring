@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Smart Hiring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main Navigation">
+            <div class="nav-container">
+                <span class="logo" tabindex="0">Smart Hiring</span>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="admin.html" aria-current="page">Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="section" style="max-width:900px;">
+            <div class="section-inner">
+                <h2>Admin Dashboard</h2>
+                <div class="admin-stats">
+                    <div class="admin-card">
+                        <div class="admin-icon">👥</div>
+                        <div class="admin-label">Total Users</div>
+                        <div class="admin-value" id="totalUsers">0</div>
+                    </div>
+                    <div class="admin-card">
+                        <div class="admin-icon">📄</div>
+                        <div class="admin-label">Resumes Screened</div>
+                        <div class="admin-value" id="totalScreened">0</div>
+                    </div>
+                    <div class="admin-card">
+                        <div class="admin-icon">✅</div>
+                        <div class="admin-label">Shortlisted</div>
+                        <div class="admin-value" id="totalShortlisted">0</div>
+                    </div>
+                </div>
+                <h3 style="margin-top:40px;">Registered Users</h3>
+                <button id="resetStatsBtn" class="cta-btn" style="margin-bottom:18px;float:right;">Reset All Stats</button>
+                <table class="admin-table" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Job Role</th>
+                            <th>Company</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- User rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer role="contentinfo">
+        <div class="footer-container">
+            <span>&copy; 2025 <strong>Smart Hiring</strong>. All rights reserved.</span>
+        </div>
+    </footer>
+    <script src="admin.js"></script>
+</body>
+</html>

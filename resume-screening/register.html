@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Smart Hiring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="register-bg">
+    <header class="main-header" role="banner" style="background:none;box-shadow:none;padding:0;margin:0;">
+        <a href="index.html" style="display:inline-block;padding:18px 0 0 18px;text-decoration:none;font-size:2.1em;color:#2563eb;line-height:1;">
+            &#8592;
+        </a>
+    </header>
+    <section class="styled-section">
+        <div class="section-inner">
+            <h2>Register</h2>
+            <form class="auth-form" id="registerForm" autocomplete="off">
+                    <label for="register-first-name">First Name</label>
+                    <input type="text" id="register-first-name" name="first-name" required>
+                    <label for="register-last-name">Last Name</label>
+                    <input type="text" id="register-last-name" name="last-name" required>
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" name="email" required>
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password" required>
+                    <label for="register-confirm-password">Confirm Password</label>
+                    <input type="password" id="register-confirm-password" name="confirm-password" required>
+                    <label for="register-role">Job Role</label>
+                    <select id="register-role" name="role" required>
+                        <option value="">Select Job Role</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="AI/ML Engineer">AI/ML Engineer</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="Full Stack Developer">Full Stack Developer</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <label for="register-company">Company</label>
+                    <select id="register-company" name="company" required>
+                        <option value="">Select Company</option>
+                        <option value="TCS">TCS</option>
+                        <option value="Infosys">Infosys</option>
+                        <option value="Wipro">Wipro</option>
+                        <option value="Google">Google</option>
+                        <option value="Microsoft">Microsoft</option>
+                        <option value="Amazon">Amazon</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <div class="terms-row">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms" style="margin:0; font-weight:400; font-size:0.93em;">
+                            I agree to the <a href="#" style="color:#2563eb;text-decoration:underline;">Terms of Service</a> and <a href="#" style="color:#2563eb;text-decoration:underline;">Privacy Policy</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="cta-btn">Register</button>
+            </form>
+            <div id="register-success" style="display:none;color:green;margin-top:12px;">Registration successful! You can now <a href='login.html'>login</a>.</div>
+            <script>
+            document.getElementById('registerForm').onsubmit = function(e) {
+                e.preventDefault();
+                // Save all registration fields to localStorage for admin panel
+                const firstName = document.getElementById('register-first-name').value;
+                const lastName = document.getElementById('register-last-name').value;
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                const confirmPassword = document.getElementById('register-confirm-password').value;
+                const role = document.getElementById('register-role').value;
+                const company = document.getElementById('register-company').value;
+
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match. Please re-enter.');
+                    return;
+                }
+
+                let users = JSON.parse(localStorage.getItem('users') || '[]');
+                users.push({ firstName, lastName, email, password, role, company });
+                localStorage.setItem('users', JSON.stringify(users));
+
+                document.getElementById('register-success').style.display = 'block';
+                alert('Registration successful! You can now login.');
+                this.reset();
+            };
+            </script>
+            <p style="margin-top:18px;">Already have an account? <a href="login.html">Login</a></p>
+        </div>
+    </section>
+    <footer role="contentinfo">
+        <div class="footer-container">
+            <span>&copy; 2025 <strong>Smart Hiring</strong>. All rights reserved.</span>
+        </div>
+    </footer>
+</body>
+</html>

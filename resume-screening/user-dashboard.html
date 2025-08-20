@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | Smart Hiring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main Navigation">
+            <div class="nav-container">
+                <span class="logo" tabindex="0">Smart Hiring</span>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="#" onclick="logoutUser(); return false;">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <section class="section" style="max-width:520px; background: linear-gradient(120deg, #eaf6ff 60%, #fff 100%); box-shadow: 0 8px 32px rgba(0,120,212,0.10); border-radius: 24px;">
+        <div class="section-inner" style="padding: 0 0 12px 0;">
+            <h2 style="text-align:center; color:#0078d4; margin-bottom: 0.5em;">Welcome, User!</h2>
+            <div style="display:flex; flex-direction:column; align-items:center;">
+                <div style="background:linear-gradient(135deg,#00c6fb 0%,#0078d4 100%);width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 2px 12px rgba(0,120,212,0.13);">
+                    <span style="font-size:2.2em;color:#fff;">👤</span>
+                </div>
+                <h3 style="margin-top:0;margin-bottom:18px;color:#1a2330;">You are logged in!</h3>
+            </div>
+            <p style="text-align:center;margin-top:24px;color:#1a2330;font-size:1.08em;">Thank you for logging in. Use the navigation above to explore features or log out.</p>
+            <div id="screen-section" style="margin-top:32px;">
+                <div class="screen-card">
+                    <div class="screen-card-header">
+                        <span class="screen-icon">📄</span>
+                        <h3>AI Resume Screening</h3>
+                    </div>
+                    <p class="screen-desc">Upload your resume below. Our AI will analyze your skills and experience to help you stand out!</p>
+                    <form id="resumeForm" autocomplete="off" aria-label="Resume Upload Form" class="screen-form">
+                        <label for="resumeInput" class="screen-label">Select Resume (PDF or Text):</label>
+                        <input type="file" id="resumeInput" accept=".pdf,.txt" required aria-required="true" class="screen-input" />
+                        <button type="submit" class="cta-btn screen-btn">Screen Resume</button>
+                    </form>
+                    <div id="resultSection" class="screen-result hidden">
+                        <div class="result-icon">🤖</div>
+                        <h4>Screening Result</h4>
+                        <div id="result"></div>
+                    </div>
+                </div>
+                <style>
+                .screen-card {
+                    background: linear-gradient(120deg, #f8fbff 60%, #e3f0ff 100%);
+                    border-radius: 18px;
+                    box-shadow: 0 4px 24px rgba(0,120,212,0.10);
+                    padding: 32px 24px 24px 24px;
+                    max-width: 420px;
+                    margin: 0 auto;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                }
+                .screen-card-header {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    margin-bottom: 8px;
+                }
+                .screen-icon {
+                    font-size: 2.2em;
+                    color: #0078d4;
+                }
+                .screen-desc {
+                    color: #1a2330;
+                    font-size: 1.08em;
+                    margin-bottom: 18px;
+                    text-align: center;
+                }
+                .screen-form {
+                    width: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                    margin-bottom: 18px;
+                }
+                .screen-label {
+                    font-weight: 500;
+                    color: #0078d4;
+                }
+                .screen-input {
+                    border: 1px solid #b6d4fa;
+                    border-radius: 6px;
+                    padding: 8px;
+                    font-size: 1em;
+                }
+                .screen-btn {
+                    background: linear-gradient(90deg, #00c6fb 0%, #0078d4 100%);
+                    color: #fff;
+                    border: none;
+                    border-radius: 6px;
+                    padding: 10px 0;
+                    font-size: 1.08em;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: background 0.2s;
+                }
+                .screen-btn:hover {
+                    background: linear-gradient(90deg, #0078d4 0%, #00c6fb 100%);
+                }
+                .screen-result {
+                    background: #fff;
+                    border-radius: 12px;
+                    box-shadow: 0 2px 12px rgba(0,120,212,0.08);
+                    padding: 18px 16px;
+                    margin-top: 8px;
+                    width: 100%;
+                    text-align: center;
+                }
+                .result-icon {
+                    font-size: 2em;
+                    margin-bottom: 6px;
+                }
+                @media (max-width: 600px) {
+                    .screen-card { padding: 18px 6px 12px 6px; }
+                }
+                </style>
+            </div>
+            <script>
+            // Resume screening logic
+            function mockScreenResume(text) {
+                let score = 0;
+                let foundSkills = [];
+                const skills = ["javascript", "html", "css", "react", "node", "python", "ai", "ml", "data"];
+                const lowerText = text.toLowerCase();
+                skills.forEach(skill => {
+                    if (lowerText.includes(skill)) {
+                        score += 10;
+                        foundSkills.push(skill);
+                    }
+                });
+                const expMatch = lowerText.match(/(\d+)\s*(years|yrs|year)/);
+                let experience = expMatch ? parseInt(expMatch[1]) : 0;
+                if (experience >= 1) {
+                    score += 20;
+                }
+                // Job role suggestion logic
+                let jobRole = "General Candidate";
+                if (foundSkills.includes("react") || foundSkills.includes("javascript")) {
+                    jobRole = "Frontend Developer";
+                } else if (foundSkills.includes("python") && (foundSkills.includes("ai") || foundSkills.includes("ml"))) {
+                    jobRole = "AI/ML Engineer";
+                } else if (foundSkills.includes("data")) {
+                    jobRole = "Data Analyst";
+                } else if (foundSkills.includes("node")) {
+                    jobRole = "Backend Developer";
+                }
+                return {
+                    score,
+                    foundSkills,
+                    experience,
+                    verdict: score >= 30 ? "Shortlisted" : "Not Shortlisted",
+                    jobRole
+                };
+            }
+            document.getElementById('resumeForm').onsubmit = function(e) {
+                e.preventDefault();
+                const fileInput = document.getElementById('resumeInput');
+                const file = fileInput.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    let text = event.target.result;
+                    if (file.type === "application/pdf") {
+                        text = "[PDF parsing not implemented in demo. Please upload a .txt file for full screening.]";
+                    }
+                    const result = mockScreenResume(text);
+                    // Save result to localStorage and redirect to result.html
+                    localStorage.setItem('screeningResult', JSON.stringify(result));
+                    window.location.href = 'result.html';
+                };
+                if (file.type === "application/pdf") {
+                    reader.readAsArrayBuffer(file);
+                } else {
+                    reader.readAsText(file);
+                }
+            };
+            function showResult(result) {
+                const resultSection = document.getElementById('resultSection');
+                const resultDiv = document.getElementById('result');
+                resultSection.classList.remove('hidden');
+                resultDiv.innerHTML = `
+                    <div style="font-size:1.1em;margin-bottom:8px;"><strong>Verdict:</strong> <span style="color:${result.verdict==='Shortlisted'?'#0078d4':'#d40000'};font-weight:600;">${result.verdict}</span></div>
+                    <div><strong>Score:</strong> <span style="color:#0078d4;">${result.score}</span></div>
+                    <div><strong>Skills Found:</strong> <span style="color:#009688;">${result.foundSkills.join(", ") || "None"}</span></div>
+                    <div><strong>Experience:</strong> <span style="color:#ff9800;">${result.experience} year(s)</span></div>
+                `;
+            }
+            </script>
+        </div>
+    </section>
+    <script>
+    function logoutUser() {
+        // Optionally clear any session/localStorage here
+        window.location.href = 'index.html';
+    }
+    </script>
+    <footer role="contentinfo">
+        <div class="footer-container">
+            <span>&copy; 2025 <strong>Smart Hiring</strong>. All rights reserved.</span>
+        </div>
+    </footer>
+</body>
+</html>
